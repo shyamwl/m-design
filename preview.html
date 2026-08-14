@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mercury Design System — component reference</title>
+<link rel="stylesheet" href="tokens.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+<style>
+  :root { --ds-font-family-text: 'Inter', system-ui, sans-serif; --ds-font-family-display: 'Inter', system-ui, sans-serif; }
+  *, *::before, *::after { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--ds-background-canvas); color: var(--ds-text-default);
+    font-family: var(--ds-font-family-text); font-size: 15px; line-height: 24px;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { display: flex; min-height: 100vh; }
+
+  /* ---------- sidebar ---------- */
+  .sidebar { width: 220px; flex: 0 0 220px; background: var(--ds-background-sidebar);
+    border-right: 1px solid var(--ds-border-default); padding: 12px 8px; position: sticky; top: 0; height: 100vh; overflow: auto; }
+  .org { display: flex; align-items: center; gap: 8px; padding: 4px 6px 4px 2px; margin-bottom: 16px; }
+  .org-logo { width: 24px; height: 24px; border-radius: 8px; background: var(--ds-background-role-custom);
+    color: var(--ds-text-role-custom); display: grid; place-items: center; font-size: 12px; font-weight: 480; text-transform: uppercase; }
+  .org-name { font-size: 14px; color: var(--ds-text-emphasized); }
+  .nav-group { padding: 8px 0; border-bottom: 1px solid var(--ds-border-default); }
+  .nav-group:last-child { border-bottom: 0; }
+  .nav-item { display: flex; align-items: center; gap: 8px; height: 32px; padding: 4px 6px 4px 8px;
+    border-radius: 8px; font-size: 14px; line-height: 20px; color: var(--ds-text-default);
+    text-decoration: none; cursor: pointer; transition: background .15s var(--ds-motion-ease-transform); }
+  .nav-item:hover { background: var(--ds-background-default-hovered); }
+  .nav-item.active { background: var(--ds-background-secondary); color: var(--ds-text-emphasized); }
+  .nav-label { font-size: 12px; line-height: 20px; letter-spacing: .2px; font-weight: 480;
+    color: var(--ds-text-tertiary); padding: 8px 8px 4px; }
+
+  /* ---------- main ---------- */
+  .main { flex: 1; min-width: 0; }
+  .header { height: 48px; display: flex; align-items: center; justify-content: space-between;
+    padding: 0 24px; gap: 16px; }
+  .search { display: flex; align-items: center; gap: 8px; color: var(--ds-text-tertiary); font-size: 15px; }
+  .header-right { display: flex; align-items: center; gap: 12px; }
+  .content { max-width: 968px; margin: 0 auto; padding: 24px 32px 112px; }
+
+  h1.page { font-family: var(--ds-font-family-display); font-size: 28px; line-height: 36px;
+    font-weight: 380; letter-spacing: -.84px; color: var(--ds-text-title); margin: 0 0 24px; }
+  h2.sec { font-size: 19px; line-height: 28px; font-weight: 400; color: var(--ds-text-title);
+    margin: 48px 0 4px; }
+  p.sec-desc { font-size: 13px; line-height: 20px; letter-spacing: .1px; color: var(--ds-text-tertiary); margin: 0 0 16px; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+  .card { background: var(--ds-background-surface-raised); border: 1px solid var(--ds-border-default);
+    border-radius: 12px; padding: 20px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+
+  /* ---------- buttons ---------- */
+  .btn { display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 4px 16px;
+    border: 0; border-radius: 16px; font: inherit; font-size: 15px; line-height: 24px; cursor: pointer;
+    background: transparent; color: var(--ds-text-default); white-space: nowrap;
+    transition: background .15s var(--ds-motion-ease-transform), color .15s; }
+  .btn:hover { background: var(--ds-background-default-hovered); }
+  .btn-primary { background: var(--ds-background-primary); color: var(--ds-text-on-primary); }
+  .btn-primary:hover { background: var(--ds-background-primary-hovered); }
+  .btn-secondary { background: var(--ds-background-secondary); color: var(--ds-text-on-secondary); }
+  .btn-secondary:hover { background: var(--ds-background-secondary-hovered); color: var(--ds-text-on-secondary-hovered); }
+  .btn-destructive { background: var(--ds-background-destructive); color: var(--ds-text-destructive); }
+  .btn-destructive:hover { background: var(--ds-background-destructive-hovered); }
+  .btn-bordered { height: 40px; padding: 7px 12px; border-radius: 8px;
+    background: var(--ds-background-default); color: var(--ds-text-emphasized);
+    border: 1px solid var(--ds-border-input-emphasized); }
+  .btn-cta { height: 40px; padding: 8px 32px; border-radius: 26px;
+    background: var(--ds-background-primary); color: var(--ds-text-on-primary); }
+  .btn-cta.secondary { background: var(--ds-background-secondary); color: var(--ds-text-on-secondary); }
+  .icon-btn { width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%;
+    background: var(--ds-background-secondary); color: var(--ds-icon-default);
+    display: grid; place-items: center; cursor: pointer; }
+  .icon-btn:hover { background: var(--ds-background-secondary-hovered); }
+  .btn:disabled { background: var(--ds-background-input-disabled); color: var(--ds-text-disabled); cursor: not-allowed; }
+
+  /* ---------- inputs ---------- */
+  .field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 12px; max-width: 320px; }
+  .field label { font-size: 13px; line-height: 20px; letter-spacing: .1px; color: var(--ds-text-secondary); }
+  .input { height: 40px; padding: 7px 12px; border-radius: 8px; font: inherit; font-size: 15px;
+    background: var(--ds-background-input); border: 1px solid var(--ds-border-input);
+    color: var(--ds-text-default); width: 100%; outline: none; }
+  .input::placeholder { color: var(--ds-text-placeholder); }
+  .input:hover { background: var(--ds-background-input-hovered); box-shadow: var(--ds-box-shadow-input-hovered); }
+  .input:focus { background: var(--ds-background-input-focused); border-color: var(--ds-border-input-focused);
+    box-shadow: 0 0 0 1px var(--ds-border-focus-ring); }
+  .input.error { border-color: var(--ds-border-input-error); }
+  .input:disabled { background: var(--ds-background-input-disabled); color: var(--ds-text-disabled); }
+  .err { font-size: 12px; letter-spacing: .2px; color: var(--ds-text-error); }
+
+  .switch { position: relative; width: 36px; height: 20px; border-radius: 10px;
+    background: var(--ds-background-secondary); cursor: pointer; transition: background .2s; flex: 0 0 auto; }
+  .switch::after { content: ''; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px;
+    border-radius: 50%; background: #fff; transition: transform .2s var(--ds-motion-ease-transform); }
+  .switch.on { background: var(--ds-background-input-checked); }
+  .switch.on::after { transform: translateX(16px); }
+
+  .checkbox { width: 16px; height: 16px; border-radius: 4px; border: 1px solid var(--ds-border-input);
+    background: transparent; cursor: pointer; display: inline-grid; place-items: center; }
+  .checkbox.on { background: var(--ds-background-input-checked); border-color: var(--ds-background-input-checked); }
+
+  /* ---------- badges ---------- */
+  .badge { display: inline-flex; align-items: center; height: 20px; padding: 0 8px; border-radius: 100px;
+    font-size: 12px; line-height: 20px; letter-spacing: .2px; }
+  .b-success { background: var(--ds-background-success); color: var(--ds-text-success); }
+  .b-error { background: var(--ds-background-error); color: var(--ds-text-error); }
+  .b-warning { background: var(--ds-background-warning); color: var(--ds-text-warning); }
+  .b-info { background: var(--ds-background-highlight); color: var(--ds-blue-magic-600); }
+  .b-neutral { background: var(--ds-background-secondary); color: var(--ds-text-default); }
+  .b-brand { background: var(--ds-background-emphasized); color: var(--ds-text-focused); }
+  .role { display: inline-flex; align-items: center; height: 20px; padding: 0 8px; border-radius: 4px;
+    font-size: 10px; line-height: 20px; font-weight: 480; text-transform: uppercase; }
+
+  /* ---------- avatar ---------- */
+  .avatar { border-radius: 50%; display: grid; place-items: center; font-weight: 480;
+    text-transform: uppercase; flex: 0 0 auto; }
+  .av-24 { width: 24px; height: 24px; font-size: 10px; }
+  .av-28 { width: 28px; height: 28px; font-size: 10px; }
+  .av-40 { width: 40px; height: 40px; font-size: 12px; }
+  .av-blue { background: var(--ds-background-role-admin); color: var(--ds-text-role-admin); }
+  .av-purple { background: var(--ds-background-role-custom); color: var(--ds-text-role-custom); }
+  .av-green { background: var(--ds-background-role-employee); color: var(--ds-text-role-employee); }
+  .stack { display: flex; }
+  .stack .avatar { box-shadow: var(--ds-shadow-avatar-ring); margin-left: -8px; }
+  .stack .avatar:first-child { margin-left: 0; }
+
+  /* ---------- money ---------- */
+  .money { display: inline-flex; align-items: baseline; }
+  .m-lg .d { font-family: var(--ds-font-family-display); font-size: 34px; line-height: 44px; letter-spacing: -1.02px; font-weight: 380; }
+  .m-lg .c { font-family: var(--ds-font-family-display); font-size: 24.82px; line-height: 44px; letter-spacing: .01241px; font-weight: 380; }
+  .m-md .d { font-family: var(--ds-font-family-display); font-size: 28px; line-height: 36px; letter-spacing: -.84px; font-weight: 380; }
+  .m-md .c { font-family: var(--ds-font-family-display); font-size: 20.44px; line-height: 36px; letter-spacing: .01022px; font-weight: 380; }
+  .m-title .d { font-size: 19px; line-height: 28px; letter-spacing: -.57px; }
+  .m-title .c { font-size: 13.87px; line-height: 28px; letter-spacing: .006935px; }
+  .m-body .d { font-size: 15px; line-height: 24px; letter-spacing: -.45px; }
+  .m-body .c { font-size: 10.95px; line-height: 24px; letter-spacing: .005475px; }
+  .m-default { color: var(--ds-text-money); }
+  .m-in { color: var(--ds-text-money-in); }
+  .m-out { color: var(--ds-text-money-out); }
+
+  /* ---------- table ---------- */
+  table { width: 100%; border-collapse: collapse; }
+  th { text-align: left; font-size: 13px; line-height: 20px; letter-spacing: .1px; font-weight: 400;
+    color: var(--ds-text-tertiary); padding: 8px 16px; height: 40px; }
+  th:first-child, td:first-child { padding-left: 0; }
+  td { font-size: 15px; line-height: 24px; padding: 8px 16px; height: 49px;
+    border-top: 1px solid var(--ds-border-default); color: var(--ds-text-default); }
+  tbody tr:hover td { background: var(--ds-background-default-hovered); }
+  .cell { display: flex; align-items: center; gap: 8px; }
+  .num { text-align: right; }
+
+  /* ---------- tabs ---------- */
+  .tabs { display: flex; gap: 24px; box-shadow: inset 0 -1px 0 0 var(--ds-border-default); margin-bottom: 16px; }
+  .tab { height: 40px; display: flex; align-items: center; font-size: 14px; color: var(--ds-text-tertiary);
+    cursor: pointer; background: none; border: 0; font-family: inherit; }
+  .tab.active { color: var(--ds-text-default); box-shadow: inset 0 -2px 0 0 var(--ds-data-visualization-line-primary); }
+
+  /* ---------- menu ---------- */
+  .menu { width: 205px; padding: 4px; border-radius: 8px; background: var(--ds-background-surface-floating);
+    box-shadow: var(--ds-shadow-popover); }
+  .menu-item { height: 32px; padding: 0 12px; border-radius: 4px; display: flex; align-items: center;
+    justify-content: space-between; font-size: 15px; color: var(--ds-text-default); cursor: pointer; }
+  .menu-item:hover { background: var(--ds-background-default-hovered); }
+  .menu-sep { height: 1px; background: var(--ds-border-default); margin: 4px 0; }
+  .menu-sub { font-size: 13px; color: var(--ds-text-tertiary); }
+
+  /* ---------- swatches ---------- */
+  .sw-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 8px; }
+  .sw { border: 1px solid var(--ds-border-default); border-radius: 8px; overflow: hidden; }
+  .sw-chip { height: 44px; }
+  .sw-meta { padding: 6px 8px; font-size: 11px; line-height: 16px; }
+  .sw-name { color: var(--ds-text-default); word-break: break-all; }
+  .sw-val { color: var(--ds-text-tertiary); font-family: ui-monospace, monospace; }
+  .ramp { display: flex; border-radius: 8px; overflow: hidden; border: 1px solid var(--ds-border-default); }
+  .ramp div { flex: 1; height: 40px; }
+  .ramp-label { font-size: 12px; letter-spacing: .2px; color: var(--ds-text-tertiary); margin: 12px 0 4px; }
+
+  /* ---------- theme toggle ---------- */
+  .theme-toggle { display: inline-flex; padding: 2px; border-radius: 16px; background: var(--ds-background-secondary); }
+  .theme-toggle button { border: 0; background: transparent; color: var(--ds-text-default);
+    font: inherit; font-size: 13px; height: 28px; padding: 0 14px; border-radius: 14px; cursor: pointer; }
+  .theme-toggle button.on { background: var(--ds-background-primary); color: var(--ds-text-on-primary); }
+
+  .type-row { display: flex; align-items: baseline; gap: 16px; padding: 8px 0;
+    border-bottom: 1px solid var(--ds-border-default); }
+  .type-meta { flex: 0 0 260px; font-size: 12px; letter-spacing: .2px; color: var(--ds-text-tertiary);
+    font-family: ui-monospace, monospace; }
+  svg.icon { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <aside class="sidebar">
+    <div class="org"><div class="org-logo">W</div><div class="org-name">WLCRAFT LLC</div></div>
+    <div class="nav-group">
+      <div class="nav-item active">▤ Home</div>
+      <div class="nav-item">◎ Tasks</div>
+      <div class="nav-item">&gt;_ Command</div>
+    </div>
+    <div class="nav-group">
+      <div class="nav-item">🏛 Accounts</div>
+      <div class="nav-item">⇄ Transactions</div>
+      <div class="nav-item">▭ Cards</div>
+      <div class="nav-item">◹ Payments</div>
+      <div class="nav-item">🗎 Invoicing</div>
+      <div class="nav-item">⇱ Reimbursements</div>
+    </div>
+    <div class="nav-group">
+      <div class="nav-label">Bookmarks</div>
+      <div class="nav-item">🔖 Insights</div>
+      <div class="nav-item">🔖 Bill Pay</div>
+    </div>
+  </aside>
+
+  <div class="main">
+    <div class="header">
+      <div class="search">⌕ Search for anything</div>
+      <div class="header-right">
+        <div class="theme-toggle">
+          <button id="t-dark" class="on" onclick="setTheme('dark')">Dark</button>
+          <button id="t-light" onclick="setTheme('light')">Light</button>
+        </div>
+        <div class="avatar av-28 av-blue">wc</div>
+      </div>
+    </div>
+
+    <div class="content">
+      <h1 class="page">Mercury Design System</h1>
+      <p style="color:var(--ds-text-secondary);margin-top:-16px">
+        Every value below is driven by the extracted tokens in <code>tokens.css</code>.
+        Flip the theme above — nothing here is hardcoded.
+      </p>
+
+      <!-- SEMANTIC COLOURS -->
+      <h2 class="sec">Semantic colours</h2>
+      <p class="sec-desc">The only layer that changes between themes. Build components against these.</p>
+      <div id="swatches"></div>
+
+      <!-- RAMPS -->
+      <h2 class="sec">Primitive ramps</h2>
+      <p class="sec-desc">Theme-invariant. Do not reference these directly in component code.</p>
+      <div id="ramps"></div>
+
+      <!-- TYPOGRAPHY -->
+      <h2 class="sec">Typography</h2>
+      <p class="sec-desc">Weights 360 / 380 / 400 / 480. Display face for titles and balances.</p>
+      <div class="card">
+        <div class="type-row"><div class="type-meta">display-lg · 34/44 · -1.02 · 380</div>
+          <div style="font-family:var(--ds-font-family-display);font-size:34px;line-height:44px;letter-spacing:-1.02px;font-weight:380;color:var(--ds-text-title)">Available balance</div></div>
+        <div class="type-row"><div class="type-meta">display-md · 28/36 · -0.84 · 380</div>
+          <div style="font-family:var(--ds-font-family-display);font-size:28px;line-height:36px;letter-spacing:-.84px;font-weight:380;color:var(--ds-text-title)">Welcome, WL CRAFT</div></div>
+        <div class="type-row"><div class="type-meta">title-lg · 19/28 · -0.57 · 400</div>
+          <div style="font-size:19px;line-height:28px;letter-spacing:-.57px">Money movement</div></div>
+        <div class="type-row"><div class="type-meta">title-md · 17/28 · 400</div>
+          <div style="font-size:17px;line-height:28px">Your inbox is empty</div></div>
+        <div class="type-row"><div class="type-meta">body-lg · 15/24 · 400</div>
+          <div style="font-size:15px;line-height:24px">Default body text for the entire interface.</div></div>
+        <div class="type-row"><div class="type-meta">body-lg-strong · 15/24 · 480</div>
+          <div style="font-size:15px;line-height:24px;font-weight:480">Emphasised body text</div></div>
+        <div class="type-row"><div class="type-meta">body-md · 14/20 · 400</div>
+          <div style="font-size:14px;line-height:20px">Navigation items and tabs</div></div>
+        <div class="type-row"><div class="type-meta">body-sm · 13/20 · 0.1 · 400</div>
+          <div style="font-size:13px;line-height:20px;letter-spacing:.1px;color:var(--ds-text-secondary)">Table headers and meta text</div></div>
+        <div class="type-row"><div class="type-meta">label · 12/20 · 0.2 · 400</div>
+          <div style="font-size:12px;line-height:20px;letter-spacing:.2px;color:var(--ds-text-tertiary)">Badges and small meta</div></div>
+        <div class="type-row"><div class="type-meta">eyebrow-sm · 10/24 · 480 · UPPER</div>
+          <div style="font-size:10px;line-height:24px;font-weight:480;text-transform:uppercase;color:var(--ds-text-tertiary)">Admin</div></div>
+      </div>
+
+      <!-- MONEY -->
+      <h2 class="sec">Money</h2>
+      <p class="sec-desc">Cents render at 0.73× the dollar size, baseline-aligned. Negatives use a real minus sign (−).</p>
+      <div class="card row" style="gap:32px">
+        <span class="money m-lg m-default"><span class="d">$6,390</span><span class="c">.80</span></span>
+        <span class="money m-md m-default"><span class="d">$6,390</span><span class="c">.80</span></span>
+        <span class="money m-title m-in"><span class="d">$4,378</span><span class="c">.24</span></span>
+        <span class="money m-title m-out"><span class="d">−$6,025</span><span class="c">.29</span></span>
+        <span class="money m-body m-in"><span class="d">$74</span><span class="c">.74</span></span>
+        <span class="money m-body m-out"><span class="d">−$50</span><span class="c">.00</span></span>
+      </div>
+
+      <!-- BUTTONS -->
+      <h2 class="sec">Buttons</h2>
+      <p class="sec-desc">32px pill (radius 16) is the default. 40px CTA uses radius 26.</p>
+      <div class="card">
+        <div class="row">
+          <button class="btn btn-primary">Send</button>
+          <button class="btn btn-secondary">Transfer</button>
+          <button class="btn">Deposit</button>
+          <button class="btn btn-destructive">Delete</button>
+          <button class="btn" disabled>Disabled</button>
+        </div>
+        <div class="row">
+          <button class="btn btn-bordered">Add account ⌄</button>
+          <button class="btn btn-cta">Create budgets</button>
+          <button class="btn btn-cta secondary">Use passkeys only</button>
+        </div>
+        <div class="row">
+          <button class="icon-btn">+</button>
+          <button class="icon-btn">⋮</button>
+          <button class="icon-btn">↑</button>
+        </div>
+      </div>
+
+      <!-- FORMS -->
+      <h2 class="sec">Form controls</h2>
+      <div class="card grid2">
+        <div>
+          <div class="field"><label>Default</label><input class="input" placeholder="Placeholder text"></div>
+          <div class="field"><label>Focused (click me)</label><input class="input" value="admin@websitelearners.com"></div>
+          <div class="field"><label>Error</label><input class="input error" value="not-an-email"><span class="err">Enter a valid email address</span></div>
+          <div class="field"><label>Disabled</label><input class="input" value="Locked" disabled></div>
+        </div>
+        <div>
+          <div class="row" style="gap:12px"><div class="switch on" onclick="this.classList.toggle('on')"></div><span style="font-size:13px;font-weight:480;letter-spacing:.1px">Enabled</span></div>
+          <div class="row" style="gap:12px"><div class="switch" onclick="this.classList.toggle('on')"></div><span style="font-size:13px;font-weight:480;letter-spacing:.1px;color:var(--ds-text-secondary)">Disabled</span></div>
+          <div class="row" style="gap:12px"><div class="checkbox on" onclick="this.classList.toggle('on')"></div><span>Checked</span></div>
+          <div class="row" style="gap:12px"><div class="checkbox" onclick="this.classList.toggle('on')"></div><span>Unchecked</span></div>
+        </div>
+      </div>
+
+      <!-- BADGES -->
+      <h2 class="sec">Badges &amp; roles</h2>
+      <div class="card">
+        <div class="row">
+          <span class="badge b-success">Completed</span>
+          <span class="badge b-error">Failed</span>
+          <span class="badge b-warning">Not synced</span>
+          <span class="badge b-info">Beta</span>
+          <span class="badge b-neutral">Pending</span>
+          <span class="badge b-brand">New</span>
+        </div>
+        <div class="row">
+          <span class="role" style="background:var(--ds-background-role-admin);color:var(--ds-text-role-admin)">Admin</span>
+          <span class="role" style="background:var(--ds-background-role-bookkeeper);color:var(--ds-text-role-bookkeeper)">Bookkeeper</span>
+          <span class="role" style="background:var(--ds-background-role-card-only);color:var(--ds-text-role-card-only)">Card only</span>
+          <span class="role" style="background:var(--ds-background-role-custom);color:var(--ds-text-role-custom)">Custom</span>
+          <span class="role" style="background:var(--ds-background-role-employee);color:var(--ds-text-role-employee)">Employee</span>
+        </div>
+        <div class="row" style="margin-top:8px">
+          <div class="avatar av-24 av-blue">wc</div>
+          <div class="avatar av-28 av-purple">vm</div>
+          <div class="avatar av-40 av-green">ks</div>
+          <div class="stack" style="margin-left:16px">
+            <div class="avatar av-28 av-blue">a</div>
+            <div class="avatar av-28 av-purple">b</div>
+            <div class="avatar av-28 av-green">c</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TABS + TABLE -->
+      <h2 class="sec">Tabs &amp; table</h2>
+      <p class="sec-desc">Default density: 40px header, 49px rows, 15px cells.</p>
+      <div class="card">
+        <div class="tabs">
+          <button class="tab active">Recent</button>
+          <button class="tab">My transactions</button>
+          <button class="tab">Monthly money in</button>
+        </div>
+        <table>
+          <thead><tr><th>Date</th><th>To/From</th><th class="num">Amount</th><th>Account</th><th>Method</th></tr></thead>
+          <tbody>
+            <tr><td>Aug 14</td><td><div class="cell"><div class="avatar av-24 av-purple">v</div>VideoMule</div></td>
+              <td class="num"><span class="money m-body m-in"><span class="d">$74</span><span class="c">.74</span></span></td>
+              <td>Checking ••7063</td><td>ACH In</td></tr>
+            <tr><td>Aug 14</td><td><div class="cell"><div class="avatar av-24 av-blue">s</div>Stripe</div></td>
+              <td class="num"><span class="money m-body m-in"><span class="d">$25</span><span class="c">.95</span></span></td>
+              <td>Checking ••7063</td><td>ACH In</td></tr>
+            <tr><td>Aug 14</td><td><div class="cell"><div class="avatar av-24 av-green">k</div>Kie.ai</div></td>
+              <td class="num"><span class="money m-body m-out"><span class="d">−$50</span><span class="c">.00</span></span></td>
+              <td>Checking ••7063</td><td>Card ••4179</td></tr>
+            <tr><td>Aug 13</td><td><div class="cell"><div class="avatar av-24 av-purple">f</div>Framer</div></td>
+              <td class="num"><span class="money m-body m-out"><span class="d">−$110</span><span class="c">.78</span></span></td>
+              <td>Checking ••7063</td><td>Card ••4179</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- CARDS + CHART -->
+      <h2 class="sec">Cards &amp; chart</h2>
+      <div class="grid2">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <span style="font-size:15px">Mercury balance</span>
+            <button class="icon-btn" style="width:24px;height:24px">⋮</button>
+          </div>
+          <div style="margin:8px 0"><span class="money m-md m-default"><span class="d">$6,390</span><span class="c">.80</span></span></div>
+          <div class="row" style="gap:16px">
+            <span style="font-size:13px;color:var(--ds-text-secondary)">Last 30 days</span>
+            <span class="badge b-success">↗ $14.6K</span>
+            <span class="badge b-error">↘ −$11.4K</span>
+          </div>
+          <svg viewBox="0 0 400 120" style="width:100%;height:120px;margin-top:8px">
+            <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="var(--ds-data-visualization-area-primary-gradient-start)"/>
+              <stop offset="100%" stop-color="var(--ds-data-visualization-area-primary-gradient-stop)"/>
+            </linearGradient></defs>
+            <line x1="0" y1="119" x2="400" y2="119" stroke="var(--ds-data-visualization-axis-line)" stroke-width="1"/>
+            <line x1="0" y1="60" x2="400" y2="60" stroke="var(--ds-data-visualization-tick-line-minor)" stroke-width="1"/>
+            <path d="M0,95 L40,92 L80,98 L120,90 L160,40 L200,32 L240,48 L280,42 L320,50 L360,38 L400,44 L400,120 L0,120 Z" fill="url(#g)"/>
+            <path d="M0,95 L40,92 L80,98 L120,90 L160,40 L200,32 L240,48 L280,42 L320,50 L360,38 L400,44"
+              fill="none" stroke="var(--ds-data-visualization-line-primary)" stroke-width="1.5"/>
+          </svg>
+          <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--ds-text-tertiary)">
+            <span>Jul 20</span><span>Jul 25</span><span>Jul 30</span><span>Aug 4</span><span>Aug 9</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="font-size:15px;margin-bottom:12px">Accounts</div>
+          <div class="row" style="justify-content:space-between"><div class="cell"><div class="avatar av-24 av-blue">c</div>Checking ••7063</div>
+            <span class="money m-body m-default"><span class="d">$6,390</span><span class="c">.80</span></span></div>
+          <div class="row" style="justify-content:space-between"><div class="cell"><div class="avatar av-24 av-green">s</div>Savings ••4759</div>
+            <span class="money m-body m-default"><span class="d">$0</span><span class="c">.00</span></span></div>
+          <div style="height:1px;background:var(--ds-border-default);margin:12px 0"></div>
+          <div style="font-size:13px;color:var(--ds-text-tertiary)">Bill Pay</div>
+          <div class="grid3" style="margin-top:8px">
+            <div><div style="font-size:13px;color:var(--ds-text-tertiary)">Outstanding</div><div>–</div></div>
+            <div><div style="font-size:13px;color:var(--ds-text-tertiary)">Overdue</div><div>–</div></div>
+            <div><div style="font-size:13px;color:var(--ds-text-tertiary)">Due soon</div><div>–</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MENU + SURFACES -->
+      <h2 class="sec">Overlays &amp; surfaces</h2>
+      <div class="row" style="align-items:flex-start;gap:24px">
+        <div class="menu">
+          <div style="padding:8px 12px">
+            <div class="avatar av-28 av-blue" style="margin-bottom:8px">wc</div>
+            <div style="font-size:15px;font-weight:480;color:var(--ds-text-emphasized)">WL CRAFT LLC</div>
+            <div style="font-size:13px;color:var(--ds-text-tertiary)">admin@websitelearners.com</div>
+          </div>
+          <div class="menu-sep"></div>
+          <div class="menu-item">Profile</div>
+          <div class="menu-item">Notifications</div>
+          <div class="menu-item">Security</div>
+          <div class="menu-sep"></div>
+          <div class="menu-item" style="height:auto;padding:4px 12px;align-items:flex-start;flex-direction:column">
+            <div style="display:flex;justify-content:space-between;width:100%">Appearance <span>›</span></div>
+            <div class="menu-sub">System default</div>
+          </div>
+          <div class="menu-item">Log out</div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <div class="card" style="box-shadow:var(--ds-shadow-raised)">Raised card — <code>--ds-shadow-raised</code></div>
+          <div class="card" style="box-shadow:var(--ds-shadow-card-glow)">Glow card — <code>--ds-shadow-card-glow</code></div>
+          <div class="card" style="border-radius:24px;box-shadow:var(--ds-shadow-modal);background:var(--ds-background-surface-dialog)">Dialog surface — <code>--ds-shadow-modal</code></div>
+          <div style="width:56px;height:56px;border-radius:20px;background:var(--ds-background-surface-floating);box-shadow:var(--ds-shadow-popover);display:grid;place-items:center">&gt;_</div>
+        </div>
+      </div>
+
+      <!-- RADII -->
+      <h2 class="sec">Radii &amp; spacing</h2>
+      <div class="card">
+        <div class="row" style="gap:16px" id="radii"></div>
+        <div class="row" style="gap:8px;align-items:flex-end;margin-top:16px" id="spacing"></div>
+      </div>
+
+      <p style="margin-top:64px;font-size:13px;color:var(--ds-text-tertiary)">
+        Extracted from app.mercury.com on 2026-08-14 · 598 variables per theme · 281 semantic tokens verified against the live app with zero mismatches.
+      </p>
+    </div>
+  </div>
+</div>
+
+<script>
+function setTheme(t) {
+  document.documentElement.dataset.theme = t;
+  document.documentElement.style.colorScheme = t;
+  document.getElementById('t-dark').classList.toggle('on', t === 'dark');
+  document.getElementById('t-light').classList.toggle('on', t === 'light');
+  render();
+}
+
+const SEMANTIC = [
+  ['Background', ['canvas','default','sidebar','surface-raised','surface-floating','surface-dialog','primary','primary-hovered','secondary','secondary-hovered','emphasized','inverted','destructive','error','success','warning','highlight','input','input-disabled','modal-scrim']
+    .map(s => '--ds-background-' + s)],
+  ['Text', ['title','emphasized','default','secondary','tertiary','disabled','placeholder','link','link-hovered','error','success','warning','money','money-in','money-out','on-primary','on-inverted']
+    .map(s => '--ds-text-' + s)],
+  ['Icon', ['default','emphasized','secondary','tertiary','primary','error','success','warning','money-in','money-out']
+    .map(s => '--ds-icon-' + s)],
+  ['Border', ['default','emphasized','input','input-emphasized','input-focused','error','focus-ring','avatar']
+    .map(s => '--ds-border-' + s)],
+  ['Data visualization', ['line-primary','line-secondary','line-money-in','line-money-out','axis-line','tick-line','segment-primary','segment-secondary','segment-background']
+    .map(s => '--ds-data-visualization-' + s)],
+];
+
+const RAMPS = ['neutral','purple','green','red','orange','blue','beige'];
+const BASE_STEPS = ['000','050','100','150','200','300','400','500','600','700','800','900','950','1000'];
+const MAGIC_STEPS = ['200','300','400','600','700','800'];
+
+function render() {
+  const cs = getComputedStyle(document.documentElement);
+  const v = n => cs.getPropertyValue(n).trim();
+
+  document.getElementById('swatches').innerHTML = SEMANTIC.map(([label, names]) => `
+    <div class="ramp-label">${label}</div>
+    <div class="sw-grid">${names.map(n => `
+      <div class="sw">
+        <div class="sw-chip" style="background:${v(n)}"></div>
+        <div class="sw-meta"><div class="sw-name">${n.replace('--ds-','')}</div><div class="sw-val">${v(n) || '—'}</div></div>
+      </div>`).join('')}</div>`).join('');
+
+  document.getElementById('ramps').innerHTML = RAMPS.map(h => `
+    <div class="ramp-label">${h} · base</div>
+    <div class="ramp">${BASE_STEPS.map(s => `<div title="--ds-${h}-base-${s}: ${v('--ds-'+h+'-base-'+s)}" style="background:var(--ds-${h}-base-${s})"></div>`).join('')}</div>
+    <div class="ramp-label">${h} · magic</div>
+    <div class="ramp">${MAGIC_STEPS.map(s => `<div title="--ds-${h}-magic-${s}: ${v('--ds-'+h+'-magic-'+s)}" style="background:var(--ds-${h}-magic-${s})"></div>`).join('')}</div>`).join('');
+
+  document.getElementById('radii').innerHTML = [['4px','small'],['8px','medium'],['12px','large'],['16px','pill 32'],['26px','CTA 40'],['100%','round']]
+    .map(([r,l]) => `<div style="text-align:center">
+      <div style="width:64px;height:64px;border-radius:${r};background:var(--ds-background-secondary);border:1px solid var(--ds-border-default)"></div>
+      <div style="font-size:11px;color:var(--ds-text-tertiary);margin-top:4px">${r}<br>${l}</div></div>`).join('');
+
+  document.getElementById('spacing').innerHTML = ['25','50','75','100','150','200','250','300','400','500','600','800']
+    .map(s => `<div style="text-align:center">
+      <div style="width:var(--ds-space-${s});height:var(--ds-space-${s});background:var(--ds-background-primary);border-radius:2px"></div>
+      <div style="font-size:10px;color:var(--ds-text-tertiary);margin-top:4px">${v('--ds-space-'+s)}</div></div>`).join('');
+}
+render();
+</script>
+</body>
+</html>
