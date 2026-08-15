@@ -1,0 +1,67 @@
+/* ===========================================================================
+   Mercury DS — base layer
+   Ported verbatim from 06-implementation-guide.md §1 (src/index.css), minus the
+   Tailwind directives: this design system ships real CSS so that components
+   render correctly wherever the bundle is loaded, with or without Tailwind.
+   =========================================================================== */
+
+/* ---------------------------------------------------------------------------
+   Shipped typeface bindings.
+
+   Mercury's Arcadia Text / Arcadia Display are proprietary and cannot be
+   redistributed; Hanken Grotesk (SIL OFL 1.1) is the substitute — a variable
+   grotesque whose 100..900 axis renders the unusual 360 / 380 / 400 / 480
+   weights exactly, as 06-implementation-guide.md §1 requires of a stand-in.
+   Roboto Mono (SIL OFL 1.1) backs the monospace token for real.
+
+   These live here rather than beside the @font-face rules on purpose: this
+   file ships verbatim as _ds_bundle.css, which styles.css imports LAST — so
+   these win over tokens.css by both order and specificity. (The @font-face
+   file is machine-rewritten and drops anything that isn't an @font-face rule.)
+   --------------------------------------------------------------------------- */
+:root:root {
+  --ds-font-family-text: 'Hanken Grotesk', system-ui, -apple-system, sans-serif;
+  --ds-font-family-display: 'Hanken Grotesk', system-ui, -apple-system, sans-serif;
+  --ds-font-family-monospace: 'Roboto Mono', ui-monospace, SFMono-Regular, monospace;
+  /* MICR Encoding is the cheque-routing face — proprietary, and nothing outside
+     a printed cheque uses it. Falls back to the monospace stack rather than
+     dangling on a family that will never load. */
+  --ds-font-family-micr: 'Roboto Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--ds-background-canvas);
+  color: var(--ds-text-default);
+  font-family: var(--ds-font-family-text);
+  font-size: var(--ds-font-size-body-lg);
+  line-height: var(--ds-line-height-body-lg);
+  -webkit-font-smoothing: antialiased;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 1px var(--ds-border-focus-ring);
+}
+
+/* The DS root. Components are correct standalone, but <ThemeProvider> stamps
+   data-theme and re-establishes the font + canvas for any subtree it wraps. */
+.mds-root {
+  background: var(--ds-background-canvas);
+  color: var(--ds-text-default);
+  font-family: var(--ds-font-family-text);
+  font-size: var(--ds-font-size-body-lg);
+  line-height: var(--ds-line-height-body-lg);
+  -webkit-font-smoothing: antialiased;
+}

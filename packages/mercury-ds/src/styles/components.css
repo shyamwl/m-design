@@ -1,0 +1,1100 @@
+/* ===========================================================================
+   Mercury DS — component layer
+
+   Every value here is transcribed from 04-components.md, which was measured
+   with getComputedStyle on the live app. Every colour resolves through a
+   semantic --ds-* token, so a single [data-theme] flip retones the whole set.
+   The only deliberate exception is .mds-avatar, whose palette 04 documents as
+   "a deterministic hash into the base ramps".
+   =========================================================================== */
+
+/* ---------------------------------------------------------------- Button -- */
+
+.mds-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ds-space-gap-inline-md);
+  border: none;
+  cursor: pointer;
+  white-space: nowrap;
+  font-family: var(--ds-font-family-text);
+  font-size: var(--ds-font-size-body-lg);
+  font-weight: var(--ds-font-weight-regular);
+  line-height: var(--ds-line-height-body-lg);
+  text-decoration: none;
+  transition: background-color var(--ds-motion-duration-transform-fast) var(--ds-motion-ease-transform),
+    color var(--ds-motion-duration-transform-fast) var(--ds-motion-ease-transform);
+}
+
+.mds-btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 1px var(--ds-border-focus-ring);
+}
+
+/* Size matrix — 04 §Buttons. Pills carry radius = height / 2. */
+.mds-btn--sm {
+  height: 32px;
+  padding: var(--ds-space-button-inset-block-sm) var(--ds-space-button-inset-inline-sm);
+  border-radius: 16px;
+}
+.mds-btn--md {
+  height: 40px;
+  padding: 7px var(--ds-space-input-inset-inline-md);
+  border-radius: var(--ds-border-radius-medium);
+}
+.mds-btn--lg {
+  height: 40px;
+  padding: var(--ds-space-button-inset-block-lg) var(--ds-space-button-inset-inline-lg);
+  border-radius: 26px;
+}
+
+/* Icon-adjacent padding — 04 §Size matrix rows 2-4. */
+.mds-btn--sm.mds-btn--icon-leading {
+  padding: 4px 16px 4px 12px;
+}
+.mds-btn--sm.mds-btn--icon-trailing {
+  padding: 4px 12px 4px 16px;
+}
+.mds-btn--sm.mds-btn--icon-both {
+  padding: 4px 12px;
+}
+
+.mds-btn--block {
+  width: 100%;
+}
+
+.mds-btn--primary {
+  background: var(--ds-background-primary);
+  color: var(--ds-text-on-primary);
+}
+.mds-btn--primary:hover:not(:disabled) {
+  background: var(--ds-background-primary-hovered);
+}
+
+.mds-btn--secondary {
+  background: var(--ds-background-secondary);
+  color: var(--ds-text-on-secondary);
+}
+.mds-btn--secondary:hover:not(:disabled) {
+  background: var(--ds-background-secondary-hovered);
+  color: var(--ds-text-on-secondary-hovered);
+}
+
+.mds-btn--tertiary {
+  background: transparent;
+  color: var(--ds-text-default);
+}
+.mds-btn--tertiary:hover:not(:disabled) {
+  background: var(--ds-background-default-hovered);
+}
+
+.mds-btn--bordered {
+  background: var(--ds-background-default);
+  color: var(--ds-text-emphasized);
+  border: 1px solid var(--ds-border-input-emphasized);
+}
+.mds-btn--bordered:hover:not(:disabled) {
+  background: var(--ds-background-default-hovered);
+}
+
+.mds-btn--destructive {
+  background: var(--ds-background-destructive);
+  color: var(--ds-text-destructive);
+}
+.mds-btn--destructive:hover:not(:disabled) {
+  background: var(--ds-background-destructive-hovered);
+}
+
+.mds-btn--emphasized {
+  background: var(--ds-background-emphasized);
+  color: var(--ds-text-on-emphasized);
+}
+.mds-btn--emphasized:hover:not(:disabled) {
+  background: var(--ds-background-emphasized-hovered);
+}
+/* Source-token defect, corrected for dark only: --ds-text-on-emphasized is
+   #363644 in BOTH themes (04 §Colour variants records it that way), but the
+   dark --ds-background-emphasized is a translucent light-blue over the dark
+   canvas — dark grey on it is effectively invisible. --ds-text-focused is the
+   token meant to sit on emphasized/brand surfaces and is legible in both.
+   The measured light-theme pairing is left exactly as extracted. */
+[data-theme='dark'] .mds-btn--emphasized {
+  color: var(--ds-text-focused);
+}
+
+.mds-btn:disabled {
+  background: var(--ds-background-input-disabled);
+  color: var(--ds-text-disabled);
+  border-color: transparent;
+  cursor: not-allowed;
+}
+
+/* ------------------------------------------------------------ IconButton -- */
+
+.mds-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  color: var(--ds-icon-default);
+  cursor: pointer;
+  transition: background-color var(--ds-motion-duration-transform-fast) var(--ds-motion-ease-transform);
+}
+.mds-icon-btn:hover:not(:disabled) {
+  background: var(--ds-background-default-hovered);
+}
+.mds-icon-btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 1px var(--ds-border-focus-ring);
+}
+.mds-icon-btn:disabled {
+  color: var(--ds-text-disabled);
+  cursor: not-allowed;
+}
+
+.mds-icon-btn--square {
+  width: 32px;
+  height: 32px;
+  padding: 4px 8px;
+  border-radius: var(--ds-border-radius-medium);
+}
+.mds-icon-btn--round {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border-radius: var(--ds-border-radius-round);
+}
+.mds-icon-btn--tiny {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border-radius: var(--ds-border-radius-small);
+  color: var(--ds-icon-secondary);
+}
+
+/* The command FAB — 04 §Size matrix, last row. */
+.mds-fab {
+  position: fixed;
+  right: 28px;
+  bottom: 28px;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  padding: 0;
+  border: none;
+  border-radius: var(--command-composer-surface-border-radius);
+  background: var(--ds-background-surface-floating);
+  color: var(--ds-icon-default);
+  box-shadow: var(--ds-shadow-popover);
+  cursor: pointer;
+}
+
+/* ----------------------------------------------------------------- Input -- */
+
+.mds-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-gap-block-sm);
+}
+
+.mds-field__label {
+  font-size: var(--ds-font-size-body-sm);
+  line-height: var(--ds-line-height-body-sm);
+  letter-spacing: var(--ds-letter-spacing-body-sm);
+  color: var(--ds-text-tertiary);
+}
+
+.mds-field__hint {
+  font-size: var(--ds-font-size-body-sm);
+  line-height: var(--ds-line-height-body-sm);
+  color: var(--ds-text-tertiary);
+}
+.mds-field__hint--error {
+  color: var(--ds-text-error);
+}
+
+.mds-input {
+  width: 100%;
+  height: 40px;
+  padding: 7px var(--ds-space-input-inset-inline-md);
+  border: 1px solid var(--ds-border-input);
+  border-radius: var(--ds-border-radius-medium);
+  background: var(--ds-background-input);
+  color: var(--ds-text-default);
+  font-family: var(--ds-font-family-text);
+  font-size: var(--ds-font-size-body-lg);
+  line-height: var(--ds-line-height-body-lg);
+  transition: background-color var(--ds-motion-duration-transform-fast) var(--ds-motion-ease-transform),
+    border-color var(--ds-motion-duration-transform-fast) var(--ds-motion-ease-transform);
+}
+.mds-input::placeholder {
+  color: var(--ds-text-placeholder);
+}
+.mds-input:hover:not(:disabled) {
+  background: var(--ds-background-input-hovered);
+  box-shadow: var(--ds-box-shadow-input-hovered);
+}
+.mds-input:focus {
+  outline: none;
+  background: var(--ds-background-input-focused);
+  border-color: var(--ds-border-input-focused);
+  box-shadow: inset 0 -1px 0 0 var(--ds-border-input-focused-underline);
+}
+.mds-input:disabled {
+  background: var(--ds-background-input-disabled);
+  color: var(--ds-text-disabled);
+  cursor: not-allowed;
+}
+
+.mds-input--sm {
+  height: 32px;
+  padding: var(--ds-space-input-inset-block-sm) var(--ds-space-input-inset-inline-sm);
+}
+
+.mds-input--error {
+  border-color: var(--ds-border-input-error);
+  box-shadow: inset 0 -1px 0 0 var(--ds-border-input-error-underline);
+}
+
+/* ---------------------------------------------------------------- Select -- */
+
+.mds-select {
+  width: 100%;
+  height: 40px;
+  padding: 7px 0 7px var(--ds-space-input-inset-inline-md);
+  padding-right: var(--combobox-component-input-arrow-width);
+  border: 1px solid var(--ds-border-input);
+  border-radius: var(--ds-border-radius-medium);
+  background: var(--ds-background-input);
+  color: var(--ds-text-default);
+  font-family: var(--ds-font-family-text);
+  font-size: var(--ds-font-size-body-lg);
+  line-height: var(--ds-line-height-body-lg);
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16' fill='none' stroke='%239d9da8' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 8px center;
+}
+.mds-select:hover:not(:disabled) {
+  background-color: var(--ds-background-input-hovered);
+}
+.mds-select:focus {
+  outline: none;
+  border-color: var(--ds-border-input-focused);
+  box-shadow: inset 0 -1px 0 0 var(--ds-border-input-focused-underline);
+}
+.mds-select:disabled {
+  background-color: var(--ds-background-input-disabled);
+  color: var(--ds-text-disabled);
+  cursor: not-allowed;
+}
+
+/* ---------------------------------------------------------------- Toggle -- */
+
+.mds-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-space-gap-inline-md);
+  cursor: pointer;
+  font-size: var(--ds-font-size-body-lg);
+  color: var(--ds-text-default);
+}
+.mds-toggle__track {
+  position: relative;
+  flex: none;
+  width: 34px;
+  height: 20px;
+  border-radius: 10px;
+  background: var(--ds-background-secondary-hovered);
+  transition: background-color var(--ds-motion-duration-transform-fast) var(--ds-motion-ease-transform);
+}
+.mds-toggle__knob {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: var(--ds-border-radius-round);
+  background: #fff;
+  transition: transform var(--ds-motion-duration-transform-fast) var(--ds-motion-ease-transform);
+}
+.mds-toggle--on .mds-toggle__track {
+  background: var(--ds-background-input-checked);
+}
+.mds-toggle--on .mds-toggle__knob {
+  transform: translateX(14px);
+}
+.mds-toggle--disabled {
+  cursor: not-allowed;
+  color: var(--ds-text-disabled);
+}
+.mds-toggle--disabled.mds-toggle--on .mds-toggle__track {
+  background: var(--ds-background-input-checked-disabled);
+}
+.mds-toggle input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+.mds-toggle input:focus-visible + .mds-toggle__track {
+  box-shadow: 0 0 0 1px var(--ds-border-focus-ring);
+}
+
+/* -------------------------------------------------------------- Checkbox -- */
+
+.mds-checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-space-gap-inline-md);
+  cursor: pointer;
+  font-size: var(--ds-font-size-body-lg);
+  color: var(--ds-text-default);
+}
+.mds-checkbox__box {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 16px;
+  height: 16px;
+  border: 1px solid var(--ds-border-input);
+  border-radius: var(--ds-border-radius-small);
+  background: transparent;
+  color: transparent;
+  transition: background-color var(--ds-motion-duration-transform-fast) var(--ds-motion-ease-transform);
+}
+.mds-checkbox--checked .mds-checkbox__box {
+  background: var(--ds-background-input-checked);
+  border-color: var(--ds-background-input-checked);
+  color: #fff;
+}
+.mds-checkbox--disabled {
+  cursor: not-allowed;
+  color: var(--ds-text-disabled);
+}
+.mds-checkbox--disabled.mds-checkbox--checked .mds-checkbox__box {
+  background: var(--ds-background-input-checked-disabled);
+  border-color: var(--ds-background-input-checked-disabled);
+}
+.mds-checkbox input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+.mds-checkbox input:focus-visible + .mds-checkbox__box {
+  box-shadow: 0 0 0 1px var(--ds-border-focus-ring);
+}
+
+/* ----------------------------------------------------------------- Badge -- */
+
+.mds-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-space-gap-inline-xs);
+  height: 20px;
+  padding: 2px var(--ds-space-input-inset-inline-sm);
+  border-radius: 100px;
+  font-size: var(--ds-font-size-label);
+  font-weight: var(--ds-font-weight-regular);
+  line-height: var(--ds-line-height-label);
+  letter-spacing: var(--ds-letter-spacing-label);
+  white-space: nowrap;
+}
+
+.mds-badge--success {
+  background: var(--ds-background-success);
+  color: var(--ds-text-success);
+}
+.mds-badge--error {
+  background: var(--ds-background-error);
+  color: var(--ds-text-error);
+}
+.mds-badge--warning {
+  background: var(--ds-background-warning);
+  color: var(--ds-text-warning);
+}
+.mds-badge--info {
+  background: var(--ds-background-highlight);
+  color: var(--ds-text-focused);
+}
+.mds-badge--neutral {
+  background: var(--ds-background-secondary);
+  color: var(--ds-text-default);
+}
+.mds-badge--brand {
+  background: var(--ds-background-emphasized);
+  color: var(--ds-text-focused);
+}
+
+/* Role badge — 10px/480 uppercase, 4px radius (04 §Badges). */
+.mds-badge--role {
+  border-radius: var(--ds-border-radius-small);
+  font-size: 10px;
+  font-weight: var(--ds-font-weight-strong);
+  text-transform: uppercase;
+  background: var(--ds-background-badge-user-role);
+  color: var(--ds-text-badge-user-role);
+  border: 1px solid var(--ds-border-badge-user-role);
+}
+
+/* Count badge — 24px, pill, no inline padding beyond centring. */
+.mds-badge--count {
+  justify-content: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 6px;
+  font-size: var(--ds-font-size-body-sm);
+  background: var(--ds-background-secondary);
+  color: var(--ds-text-default);
+}
+
+/* Beta / New tag — 18px, 4px radius. */
+.mds-badge--tag {
+  height: 18px;
+  padding: 2px var(--ds-space-component-inset-sm);
+  border-radius: var(--ds-border-radius-small);
+  background: var(--ds-background-secondary);
+  color: var(--ds-text-default);
+}
+
+/* Channel chip — 4px radius on the success tint. */
+.mds-badge--channel {
+  padding: 2px var(--ds-space-component-inset-sm);
+  border-radius: var(--ds-border-radius-small);
+  background: var(--ds-background-success);
+  color: var(--ds-text-success);
+}
+
+/* ---------------------------------------------------------------- Avatar -- */
+
+.mds-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  border-radius: var(--ds-border-radius-round);
+  font-weight: var(--ds-font-weight-strong);
+  text-transform: uppercase;
+  overflow: hidden;
+  user-select: none;
+}
+.mds-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.mds-avatar--20 { width: 20px; height: 20px; font-size: 10px; }
+.mds-avatar--24 { width: 24px; height: 24px; font-size: 10px; }
+.mds-avatar--28 { width: 28px; height: 28px; font-size: 10px; }
+.mds-avatar--32 { width: 32px; height: 32px; font-size: 12px; border-radius: var(--ds-border-radius-medium); }
+.mds-avatar--40 { width: 40px; height: 40px; font-size: 12px; }
+
+/* Palette: 04 documents avatar backgrounds as a deterministic hash into the
+   base ramps — dark uses the -700 step on -100 text, light the -200 on -700. */
+.mds-avatar--blue   { background: var(--ds-blue-base-700);    color: var(--ds-blue-base-100); }
+.mds-avatar--purple { background: var(--ds-purple-base-600);  color: var(--ds-purple-base-100); }
+.mds-avatar--green  { background: var(--ds-green-base-700);   color: var(--ds-green-base-100); }
+.mds-avatar--neutral{ background: var(--ds-neutral-base-700); color: var(--ds-neutral-base-100); }
+
+[data-theme='light'] .mds-avatar--blue   { background: var(--ds-blue-base-200);    color: var(--ds-blue-base-700); }
+[data-theme='light'] .mds-avatar--purple { background: var(--ds-purple-base-200);  color: var(--ds-purple-base-600); }
+[data-theme='light'] .mds-avatar--green  { background: var(--ds-green-base-200);   color: var(--ds-green-base-700); }
+[data-theme='light'] .mds-avatar--neutral{ background: var(--ds-neutral-base-200); color: var(--ds-neutral-base-700); }
+
+/* Overlapping stacks ring with a box-shadow, never a border (04 §Avatars). */
+.mds-avatar-stack {
+  display: inline-flex;
+  align-items: center;
+}
+/* Overlap scales with the avatar: a fixed inset covers the second initial on
+   the 20/24px sizes. AvatarStack sets --mds-stack-overlap from its own size. */
+.mds-avatar-stack > .mds-avatar + .mds-avatar {
+  margin-left: var(--mds-stack-overlap, -8px);
+}
+.mds-avatar-stack > .mds-avatar {
+  box-shadow: var(--ds-shadow-avatar-ring);
+}
+
+/* ----------------------------------------------------------------- Money -- */
+
+.mds-money {
+  display: inline-flex;
+  align-items: baseline;
+  font-variant-numeric: tabular-nums;
+}
+.mds-money--default { color: var(--ds-text-money); }
+.mds-money--in      { color: var(--ds-text-money-in); }
+.mds-money--out     { color: var(--ds-text-money-out); }
+.mds-money--pending { color: var(--ds-text-money-pending-or-null); }
+
+/* Cents ride at exactly --ds-money-cents-scale (0.73x) of the dollar size. */
+.mds-money--lg .mds-money__d {
+  font-family: var(--ds-font-family-display);
+  font-weight: var(--ds-font-weight-display);
+  font-size: var(--ds-font-size-display-lg);
+  line-height: var(--ds-line-height-display-lg);
+  letter-spacing: var(--ds-letter-spacing-display-lg);
+}
+.mds-money--lg .mds-money__c {
+  font-family: var(--ds-font-family-display);
+  font-weight: var(--ds-font-weight-display);
+  font-size: calc(var(--ds-font-size-display-lg) * var(--ds-money-cents-scale));
+  line-height: var(--ds-line-height-display-lg);
+  letter-spacing: 0.01241px;
+}
+.mds-money--md .mds-money__d {
+  font-family: var(--ds-font-family-display);
+  font-weight: var(--ds-font-weight-display);
+  font-size: var(--ds-font-size-display-md);
+  line-height: var(--ds-line-height-display-md);
+  letter-spacing: var(--ds-letter-spacing-display-md);
+}
+.mds-money--md .mds-money__c {
+  font-family: var(--ds-font-family-display);
+  font-weight: var(--ds-font-weight-display);
+  font-size: calc(var(--ds-font-size-display-md) * var(--ds-money-cents-scale));
+  line-height: var(--ds-line-height-display-md);
+  letter-spacing: 0.01022px;
+}
+.mds-money--title .mds-money__d {
+  font-size: var(--ds-font-size-title-lg);
+  line-height: var(--ds-line-height-title-lg);
+  letter-spacing: var(--ds-letter-spacing-title-lg);
+}
+.mds-money--title .mds-money__c {
+  font-size: calc(var(--ds-font-size-title-lg) * var(--ds-money-cents-scale));
+  line-height: var(--ds-line-height-title-lg);
+  letter-spacing: 0.006935px;
+}
+.mds-money--body .mds-money__d {
+  font-size: var(--ds-font-size-body-lg);
+  line-height: var(--ds-line-height-body-lg);
+  letter-spacing: var(--ds-letter-spacing-body-lg-tight);
+}
+.mds-money--body .mds-money__c {
+  font-size: calc(var(--ds-font-size-body-lg) * var(--ds-money-cents-scale));
+  line-height: var(--ds-line-height-body-lg);
+  letter-spacing: 0.005475px;
+}
+
+/* ------------------------------------------------------------------ Card -- */
+
+.mds-card {
+  border: 1px solid var(--ds-border-default);
+  border-radius: var(--ds-border-radius-large);
+  background: var(--ds-background-surface-raised);
+  padding: var(--ds-space-surface-inset-sm);
+  color: var(--ds-text-default);
+}
+.mds-card--md { padding: var(--ds-space-surface-inset-md); }
+.mds-card--raised { box-shadow: var(--ds-shadow-raised); }
+.mds-card--highlighted { box-shadow: var(--ds-shadow-card-glow); }
+
+.mds-card__title {
+  margin: 0 0 var(--ds-space-gap-block-md);
+  font-size: var(--ds-font-size-title-md);
+  font-weight: var(--ds-font-weight-strong);
+  line-height: var(--ds-line-height-title-md);
+  color: var(--ds-text-title);
+}
+
+/* --------------------------------------------------------------- Divider -- */
+
+.mds-divider {
+  border: none;
+  border-top: 1px solid var(--ds-border-default);
+  margin: 0;
+}
+.mds-divider--vertical {
+  border-top: none;
+  border-left: 1px solid var(--ds-border-default);
+  align-self: stretch;
+}
+
+/* ------------------------------------------------------------------ Menu -- */
+
+.mds-menu {
+  min-width: 205px;
+  padding: var(--ds-space-listbox-inset-block);
+  border-radius: var(--ds-border-radius-medium);
+  background: var(--ds-background-surface-floating);
+  box-shadow: var(--ds-shadow-popover);
+}
+.mds-menu__item {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-gap-inline-md);
+  width: 100%;
+  /* Same reasoning as .mds-sidebar-item: 32px is the measured row height, but
+     the ProfileMenu identity row stacks a name over an email. */
+  min-height: 32px;
+  /* Vertical inset is neutral for single-line rows (24px line box + 8px = the
+     32px min-height) and gives two-line rows breathing room. */
+  padding: var(--ds-space-input-inset-block-sm) var(--ds-space-input-inset-inline-md);
+  border: none;
+  border-radius: var(--ds-border-radius-small);
+  background: transparent;
+  color: var(--ds-text-title);
+  font-family: var(--ds-font-family-text);
+  font-size: var(--ds-font-size-body-lg);
+  text-align: left;
+  cursor: pointer;
+}
+.mds-menu__item:hover {
+  background: var(--ds-background-default-hovered);
+}
+.mds-menu__item--selected {
+  font-weight: var(--ds-font-weight-strong);
+}
+.mds-menu__item--destructive {
+  color: var(--ds-text-destructive);
+}
+.mds-menu__label {
+  padding: var(--ds-space-gap-block-sm) var(--ds-space-input-inset-inline-md);
+  font-size: var(--ds-font-size-label);
+  font-weight: var(--ds-font-weight-strong);
+  letter-spacing: var(--ds-letter-spacing-label);
+  color: var(--ds-text-tertiary);
+}
+.mds-menu__separator {
+  height: 1px;
+  margin: var(--ds-space-gap-block-xs) 0;
+  background: var(--ds-border-default);
+}
+
+/* ---------------------------------------------------------------- Dialog -- */
+
+.mds-dialog-scrim {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: var(--ds-space-300);
+  background: var(--ds-background-modal-scrim);
+}
+.mds-dialog {
+  width: 100%;
+  max-width: 440px;
+  padding: var(--ds-space-surface-inset-md);
+  border-radius: 24px;
+  background: var(--ds-background-surface-dialog);
+  box-shadow: var(--ds-shadow-modal);
+  color: var(--ds-text-default);
+}
+.mds-dialog__title {
+  margin: 0 0 var(--ds-space-gap-block-md);
+  font-size: var(--ds-font-size-title-lg);
+  font-weight: var(--ds-font-weight-strong);
+  line-height: var(--ds-line-height-title-lg);
+  letter-spacing: var(--ds-letter-spacing-title-lg);
+  color: var(--ds-text-title);
+}
+.mds-dialog__body {
+  margin: 0;
+  color: var(--ds-text-secondary);
+}
+.mds-dialog__footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--ds-space-gap-inline-md);
+  margin-top: var(--ds-space-300);
+}
+
+/* --------------------------------------------------------------- Tooltip -- */
+
+.mds-tooltip {
+  display: inline-block;
+  max-width: 260px;
+  padding: var(--ds-space-component-inset-sm) var(--ds-space-component-inset-md);
+  border-radius: var(--ds-border-radius-medium);
+  background: var(--ds-background-inverted);
+  color: var(--ds-text-on-inverted);
+  font-size: var(--ds-font-size-body-md);
+  line-height: var(--ds-line-height-body-md);
+  box-shadow: var(--ds-shadow-popover);
+}
+
+/* --------------------------------------------------------------- Sidebar -- */
+
+.mds-sidebar {
+  display: flex;
+  flex-direction: column;
+  width: var(--layout-side-bar-width);
+  flex: none;
+  height: 100%;
+  padding: var(--ds-space-100);
+  background: var(--ds-background-sidebar);
+  border-right: 1px solid var(--ds-border-default);
+  overflow-y: auto;
+}
+.mds-sidebar__org {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-gap-inline-md);
+  padding: var(--ds-space-50);
+  margin-bottom: var(--ds-space-150);
+  font-size: var(--ds-font-size-body-md);
+  color: var(--ds-text-title);
+}
+.mds-sidebar__group {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: var(--ds-space-50) 0;
+}
+.mds-sidebar__group + .mds-sidebar__group {
+  border-top: 1px solid var(--ds-border-default);
+}
+.mds-sidebar__section {
+  padding: var(--ds-space-75) var(--ds-space-50);
+  font-size: var(--ds-font-size-label);
+  font-weight: var(--ds-font-weight-strong);
+  line-height: var(--ds-line-height-label);
+  letter-spacing: var(--ds-letter-spacing-label);
+  color: var(--ds-text-tertiary);
+}
+
+.mds-sidebar-item {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-gap-inline-md);
+  /* 32px is the measured single-line height (04 §Navigation), but bookmark rows
+     carry a 13px sublabel under the 14px label and need ~36px. min-height keeps
+     ordinary rows at exactly 32px while letting two-line rows grow instead of
+     clipping the active pill through the middle of the text. */
+  min-height: 32px;
+  padding: 4px 6px 4px 2px;
+  border: none;
+  border-radius: var(--ds-border-radius-medium);
+  background: transparent;
+  color: var(--ds-text-default);
+  font-family: var(--ds-font-family-text);
+  font-size: var(--ds-font-size-body-md);
+  line-height: var(--ds-line-height-body-md);
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--ds-motion-duration-transform-fast) var(--ds-motion-ease-transform);
+}
+.mds-sidebar-item:hover {
+  background: var(--ds-background-default-hovered);
+}
+.mds-sidebar-item--active {
+  background: var(--ds-background-secondary);
+  color: var(--ds-text-title);
+}
+.mds-sidebar-item--sub {
+  padding-left: 20px;
+}
+.mds-sidebar-item__icon {
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  flex: none;
+  color: var(--ds-icon-default);
+}
+.mds-sidebar-item__label {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mds-sidebar-item__sublabel {
+  font-size: var(--ds-font-size-body-sm);
+  letter-spacing: -0.39px;
+  color: var(--ds-text-tertiary);
+}
+
+/* ---------------------------------------------------------------- Header -- */
+
+.mds-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ds-space-200);
+  height: var(--layout-dashboard-top-bar-height);
+  padding: 0 var(--ds-space-300);
+  flex: none;
+}
+.mds-header--settings {
+  height: var(--header-height);
+}
+.mds-header__search {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-gap-inline-md);
+  color: var(--ds-text-tertiary);
+  font-size: var(--ds-font-size-body-lg);
+}
+.mds-header__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-gap-inline-md);
+}
+
+/* ------------------------------------------------------------------ Tabs -- */
+
+.mds-tabs {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-300);
+  height: 40px;
+  box-shadow: inset 0 -1px 0 0 var(--ds-border-default);
+}
+.mds-tabs__tab {
+  height: 40px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--ds-text-tertiary);
+  font-family: var(--ds-font-family-text);
+  font-size: var(--ds-font-size-body-md);
+  line-height: var(--ds-line-height-body-md);
+  cursor: pointer;
+  transition: color var(--ds-motion-duration-transform-fast) var(--ds-motion-ease-transform);
+}
+.mds-tabs__tab:hover {
+  color: var(--ds-text-default);
+}
+.mds-tabs__tab--active {
+  color: var(--ds-text-default);
+  box-shadow: inset 0 -2px 0 0 var(--ds-border-input-focused-underline);
+}
+
+/* ------------------------------------------------------------- DataTable -- */
+
+.mds-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+.mds-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--ds-font-family-text);
+  color: var(--ds-text-default);
+}
+.mds-table th {
+  text-align: left;
+  font-weight: var(--ds-font-weight-regular);
+  color: var(--ds-text-tertiary);
+  border-bottom: 1px solid var(--ds-border-default);
+  white-space: nowrap;
+}
+.mds-table td {
+  border-bottom: 1px solid var(--ds-border-default);
+  vertical-align: middle;
+}
+.mds-table tbody tr {
+  transition: background-color var(--ds-motion-duration-transform-fast) var(--ds-motion-ease-transform);
+}
+.mds-table tbody tr:hover {
+  background: var(--ds-background-default-hovered);
+}
+.mds-table__cell--right {
+  text-align: right;
+}
+
+/* A. Transactions density — 49px rows (04 §Tables A). */
+.mds-table--default th {
+  height: 40px;
+  padding: var(--ds-space-100) var(--ds-space-200);
+  font-size: var(--ds-font-size-body-sm);
+  line-height: var(--ds-line-height-body-sm);
+  letter-spacing: var(--ds-letter-spacing-body-sm);
+}
+.mds-table--default td {
+  height: 49px;
+  padding: var(--ds-space-100) var(--ds-space-200);
+  font-size: var(--ds-font-size-body-lg);
+}
+
+/* B. Accounts density — 65px rows, wide gutters (04 §Tables B). */
+.mds-table--comfortable th {
+  height: 37px;
+  padding: var(--ds-space-100) var(--ds-space-500) var(--ds-space-100) 0;
+  font-size: var(--ds-font-size-body-sm);
+  letter-spacing: var(--ds-letter-spacing-body-sm);
+}
+.mds-table--comfortable td {
+  height: 65px;
+  padding: var(--ds-space-100) var(--ds-space-500) var(--ds-space-100) 0;
+  font-size: var(--ds-font-size-body-lg);
+}
+
+/* C. Cards density — 58px rows, compact 12px header, hairline rules. */
+.mds-table--compact th {
+  height: 33px;
+  padding: var(--ds-space-75) var(--ds-space-100);
+  font-size: var(--ds-font-size-label);
+  border-bottom-width: 0.5px;
+}
+.mds-table--compact td {
+  height: 58px;
+  padding: 0 var(--ds-space-100);
+  font-size: var(--ds-font-size-body-md);
+  border-bottom-width: 0.5px;
+}
+
+/* ------------------------------------------------------------ EmptyState -- */
+
+.mds-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ds-space-gap-block-md);
+  padding: var(--ds-space-600) var(--ds-space-300);
+  text-align: center;
+}
+.mds-empty__title {
+  margin: 0;
+  font-size: var(--ds-font-size-title-md);
+  font-weight: var(--ds-font-weight-regular);
+  line-height: var(--ds-line-height-title-md);
+  color: var(--ds-text-secondary);
+}
+.mds-empty__body {
+  margin: 0;
+  max-width: 380px;
+  font-size: var(--ds-font-size-body-lg);
+  line-height: var(--ds-line-height-body-lg);
+  color: var(--ds-text-tertiary);
+}
+.mds-empty__actions {
+  display: flex;
+  gap: var(--ds-space-gap-inline-md);
+  margin-top: var(--ds-space-100);
+}
+
+/* ----------------------------------------------------------- BalanceChart -- */
+
+.mds-chart {
+  width: 100%;
+  color: var(--ds-text-tertiary);
+}
+.mds-chart__tick {
+  font-size: var(--ds-font-size-label);
+  fill: var(--ds-text-tertiary);
+}
+
+/* ---------------------------------------------------------------- Banner -- */
+
+.mds-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--ds-space-200);
+  padding: var(--ds-space-surface-inset-sm);
+  border: 1px solid var(--ds-border-default);
+  border-radius: var(--ds-border-radius-large);
+  background: var(--ds-background-surface-raised);
+}
+.mds-banner--highlight { background: var(--ds-background-highlight); border-color: transparent; }
+.mds-banner--success   { background: var(--ds-background-success);   border-color: transparent; }
+.mds-banner--warning   { background: var(--ds-background-warning);   border-color: transparent; }
+.mds-banner--error     { background: var(--ds-background-error);     border-color: transparent; }
+.mds-banner__content { flex: 1; }
+.mds-banner__title {
+  margin: 0 0 var(--ds-space-gap-block-xs);
+  font-size: var(--ds-font-size-title-md);
+  font-weight: var(--ds-font-weight-strong);
+  line-height: var(--ds-line-height-title-md);
+  color: var(--ds-text-title);
+}
+.mds-banner__body {
+  margin: 0;
+  font-size: var(--ds-font-size-body-lg);
+  line-height: var(--ds-line-height-body-lg);
+  color: var(--ds-text-secondary);
+}
+.mds-banner__actions {
+  display: flex;
+  gap: var(--ds-space-gap-inline-md);
+  margin-top: var(--ds-space-150);
+}
+
+/* Notification tile — 136px, 20px padding (04 §Banners & callouts). */
+.mds-tile {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 136px;
+  padding: var(--ds-space-250);
+  border-radius: var(--ds-border-radius-large);
+  background: var(--ds-background-secondary);
+}
+
+/* --------------------------------------------------------- LoadingDots -- */
+
+.mds-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-space-50);
+}
+.mds-dots span {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--ds-border-radius-round);
+  background: var(--ds-background-primary);
+  animation: mds-dot-pulse var(--ds-motion-duration-1000) infinite ease-in-out;
+}
+.mds-dots span:nth-child(2) { animation-delay: 0.15s; }
+.mds-dots span:nth-child(3) { animation-delay: 0.3s; }
+
+@keyframes mds-dot-pulse {
+  0%, 80%, 100% { opacity: 0.25; }
+  40% { opacity: 1; }
+}
+
+/* --------------------------------------------------------------- AppShell -- */
+
+.mds-shell {
+  display: flex;
+  min-height: 100%;
+  background: var(--ds-background-canvas);
+  color: var(--ds-text-default);
+}
+.mds-shell__main {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+.mds-shell__content {
+  width: 100%;
+  max-width: var(--layout-dashboard-content-width);
+  margin: 0 auto;
+  padding: var(--layout-dashboard-top-padding) var(--layout-dashboard-horizontal-padding)
+    var(--layout-dashboard-padding-bottom);
+}
+
+/* ---------------------------------------------------- SettingsShell / Row -- */
+
+.mds-settings-row {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-200);
+  padding: var(--ds-space-300) 0;
+  border-bottom: 1px solid var(--ds-border-default);
+}
+.mds-settings-row__label {
+  flex: none;
+  width: 220px;
+  color: var(--ds-text-tertiary);
+  font-size: var(--ds-font-size-body-lg);
+}
+.mds-settings-row__value {
+  flex: 1;
+  min-width: 0;
+  color: var(--ds-text-default);
+  font-size: var(--ds-font-size-body-lg);
+}
+.mds-settings-row__action {
+  flex: none;
+}

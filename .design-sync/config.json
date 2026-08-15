@@ -1,0 +1,91 @@
+{
+  "projectId": "bfb48ac4-0c88-4bc4-934a-7099c3247575",
+  "shape": "package",
+  "pkg": "mercury-ds",
+  "globalName": "MercuryDS",
+  "buildCmd": "node build.mjs",
+  "srcDir": "src",
+  "tsconfig": "tsconfig.json",
+  "cssEntry": "dist/mercury.css",
+  "tokensPkg": "mercury-ds",
+  "tokensGlob": "dist/tokens.css",
+  "extraFonts": [
+    "dist/fonts.css"
+  ],
+  "provider": {
+    "component": "ThemeProvider",
+    "props": {
+      "defaultPref": "dark",
+      "storageKey": null,
+      "syncDocument": true
+    }
+  },
+  "docsDir": "docs",
+  "overrides": {
+    "Header": {
+      "cardMode": "column"
+    },
+    "Tabs": {
+      "cardMode": "column",
+      "primaryStory": "Reservations"
+    },
+    "AppShell": {
+      "cardMode": "single",
+      "viewport": "1200x520"
+    },
+    "SettingsShell": {
+      "cardMode": "single",
+      "viewport": "1200x520"
+    },
+    "Banner": {
+      "cardMode": "column"
+    },
+    "SettingsRow": {
+      "cardMode": "column"
+    },
+    "ProfileMenu": {
+      "cardMode": "column"
+    },
+    "Sidebar": {
+      "cardMode": "column"
+    },
+    "SidebarGroup": {
+      "cardMode": "column"
+    },
+    "SidebarItem": {
+      "cardMode": "column"
+    },
+    "Card": {
+      "cardMode": "column"
+    },
+    "Checkbox": {
+      "cardMode": "column"
+    },
+    "Divider": {
+      "cardMode": "column"
+    },
+    "Icon": {
+      "cardMode": "column"
+    },
+    "IconButton": {
+      "cardMode": "column"
+    },
+    "Input": {
+      "cardMode": "column"
+    },
+    "Select": {
+      "cardMode": "column"
+    },
+    "Toggle": {
+      "cardMode": "column"
+    },
+    "ThemeProvider": {
+      "cardMode": "column"
+    },
+    "CommandFab": {
+      "cardMode": "single",
+      "primaryStory": "Pinned"
+    }
+  },
+  "readmeHeader": ".design-sync/conventions.md"
+}
