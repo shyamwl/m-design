@@ -20,3 +20,6 @@ packages/mercury-ds/dist/
 
 # macOS
 .DS_Store
+
+# cloned sibling repo (github.com/shyamwl/wl1)
+wl1/
