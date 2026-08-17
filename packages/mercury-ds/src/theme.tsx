@@ -49,13 +49,27 @@ export function ThemeProvider({
   syncDocument = true,
   className,
 }: ThemeProviderProps) {
-  const [pref, setPref] = useState<ThemePref>(() => {
+  // Deliberately NOT seeded from localStorage. Under SSR the server has no
+  // localStorage, so a seeded initializer makes the first client render differ
+  // from the server markup — and React does not patch mismatched attributes
+  // ("A tree hydrated but some attributes ... didn't match. This won't be
+  // patched up."). The wrapper below would keep the server's theme forever
+  // while <html> got the right one from the effect, leaving the whole subtree
+  // on the wrong palette until something else forced a re-render.
+  //
+  // Instead: render defaultPref on both sides, then adopt the stored
+  // preference in an effect. See the `mounted` note on the wrapper for why
+  // this does not flash.
+  const [pref, setPref] = useState<ThemePref>(defaultPref);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
     if (storageKey && typeof localStorage !== 'undefined') {
       const stored = localStorage.getItem(storageKey) as ThemePref | null;
-      if (stored === 'dark' || stored === 'light' || stored === 'system') return stored;
+      if (stored === 'dark' || stored === 'light' || stored === 'system') setPref(stored);
     }
-    return defaultPref;
-  });
+  }, [storageKey]);
 
   const [systemTheme, setSystemTheme] = useState<ResolvedTheme>('dark');
 
@@ -71,8 +85,11 @@ export function ThemeProvider({
   const resolved: ResolvedTheme = pref === 'system' ? systemTheme : pref;
 
   useEffect(() => {
+    // Guarded on `mounted` so the initial defaultPref render cannot overwrite
+    // the user's stored preference before the effect above has read it.
+    if (!mounted) return;
     if (storageKey && typeof localStorage !== 'undefined') localStorage.setItem(storageKey, pref);
-  }, [pref, storageKey]);
+  }, [pref, storageKey, mounted]);
 
   useEffect(() => {
     if (!syncDocument || typeof document === 'undefined') return;
@@ -84,7 +101,19 @@ export function ThemeProvider({
 
   return (
     <ThemeCtx.Provider value={value}>
-      <div className={className ? `mds-root ${className}` : 'mds-root'} data-theme={resolved}>
+      {/*
+        Before mount we omit data-theme entirely rather than guessing, so the
+        subtree inherits the value the blocking <head> script already stamped on
+        <html> — the correct theme on the very first paint, with no flash and
+        nothing for React to mismatch. After mount we stamp the resolved value.
+
+        When syncDocument is false there is no <html> stamp to inherit, so the
+        wrapper must carry the attribute from the start.
+      */}
+      <div
+        className={className ? `mds-root ${className}` : 'mds-root'}
+        {...(mounted || !syncDocument ? { 'data-theme': resolved } : {})}
+      >
         {children}
       </div>
     </ThemeCtx.Provider>
